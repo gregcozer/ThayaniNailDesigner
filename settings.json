@@ -1,0 +1,23 @@
+{
+    // Define a porta do Live Server (0 = escolhe automaticamente uma porta livre)
+    "liveServer.settings.port": 0,
+
+    // Define a raiz do Live Server (pasta do projeto)
+    "liveServer.settings.root": "/",
+
+    // Ignora arquivos que não precisam ser servidos
+    "liveServer.settings.ignoreFiles": [
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.ts",
+        "**/*.py"
+    ],
+
+    // Auto-refresh ao salvar o arquivo
+    "liveServer.settings.wait": 500,
+    "liveServer.settings.fullReload": true,
+
+    // Configurações gerais do editor
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000
+}

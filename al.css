@@ -1,0 +1,3182 @@
+/* Scroll suave ao clicar nos links */
+html {
+  scroll-behavior: smooth; /* Rolagem suave ao clicar em links internos */
+}
+
+/* Reset e base */
+* {
+  box-sizing: border-box; /* Bordas e padding inclusos no width/height */
+  margin: 0; /* Remove margens padrões */
+  padding: 0; /* Remove paddings padrões */
+  
+}
+
+body {
+  font-family: "Aharoni", Arial, sans-serif;
+  background: #2f0101 ;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Estrutura principal de seções */
+header, section, footer {
+  padding: 0;       /* remove padding para não aumentar altura */
+  margin: 0;        /* remove margem */
+  height: 100vh;    /* define altura igual para todas as abas */
+  box-sizing: border-box; /* garante que padding não aumente altura */
+}
+
+/* Títulos */
+h1, h2, h3 {
+  margin-bottom: 20px; /* Espaço abaixo dos títulos */
+  color: #adaaaa; /* Cor do texto dos títulos */
+}
+
+/* Parágrafos */
+p {
+  margin-bottom: 20px; /* Espaço abaixo de parágrafos */
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  height: 100vh;                /* Troque de min-height para height */
+  padding: 0;                   /* Elimina espaçamento externo */
+  box-sizing: border-box;
+  background: url('sua-capa.jpg') no-repeat center center/cover;
+  color: rgb(93, 92, 92);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+  gap: 0;                       /* Sem espaço entre colunas */
+  overflow: hidden;             /* Impede qualquer scroll */
+}
+
+
+
+.hero-content {
+  flex: 0 0 45%;             /* ocupa 45% da largura da tela */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* centraliza verticalmente */
+  align-items: flex-start;   /* alinha conteúdo à esquerda */
+  text-align: left;
+  color: #ddd;
+  padding-left: 40px;        /* espaço na lateral esquerda */
+  padding-right: 20px;       /* opcional, pequeno respiro à direita */
+  box-sizing: border-box;    /* garante que padding não ultrapasse o limite */
+}
+
+.hero-logo {
+  max-width: 220px;
+  margin-bottom: 10px;
+}
+
+.hero-content h1 {
+  font-size: 2.2rem;
+  line-height: 1.4;
+  margin-bottom: 25px;
+  color: #adaaaa;
+  word-break: break-word;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin-bottom: 35px;
+  color: #ddd;
+}
+
+.button-hero {
+  padding: 15px 30px;
+  border-radius: 8px;
+  background-color: rgb(112, 112, 112);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.hero-image {
+  flex: 1 1 50%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 0;
+  position: relative;  /* Para o ::after funcionar */
+}
+
+/* Imagem continua normal */
+.hero-image img {
+  max-height: 100vh;
+  max-width: 100%;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* Degradê sobre a parte inferior da imagem */
+.hero-image::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;  /* Ajuste conforme o efeito que quiser */
+  background: linear-gradient(to top, rgba(47, 1, 1, 1) 5%, rgba(47, 1, 1, 0.2) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+/* Até 1024px - tablets e notebooks menores */
+@media (max-width: 1600px) {
+  .hero {
+    flex-direction: column-reverse; /* imagem acima do texto */
+    height: auto !important;
+    padding: 20px 30px;
+  }
+
+  .hero-content {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 1.5rem !important;
+    line-height: 1.4 !important;
+    color: #ccc;
+  }
+
+  .hero-content p {
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    color: #ddd;
+  }
+
+  .button-hero {
+    font-size: 1rem !important;
+    padding: 14px 28px;
+  }
+
+  .hero-logo {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+    padding: 10px 0;
+    justify-content: center;
+  }
+
+  .hero-image img {
+    max-height: 350px;
+  }
+}
+
+/* Até 700px - celulares maiores */
+@media (max-width: 700px) {
+  .hero {
+    flex-direction: column-reverse; /* imagem acima do texto */
+    height: auto !important;
+    padding: 20px;
+  }
+.hero-image::after{
+  background: linear-gradient(to top, rgba(47, 1, 1, 1) 5%, rgba(47, 1, 1, 0.2) 100%);
+}
+  .hero-content {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 1.1rem !important;
+    line-height: 1.3 !important;
+    color: #ccc;
+  }
+
+  .hero-content p {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    color: #ddd;
+  }
+
+  .button-hero {
+    font-size: 0.95rem !important;
+    padding: 12px 24px;
+  }
+
+  .hero-logo {
+    max-width: 180px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+    padding: 10px 0;
+    justify-content: center;
+  }
+
+  .hero-image img {
+    max-height: 400px;
+  }
+}
+
+/* Até 480px - celulares pequenos */
+@media (max-width: 480px) {
+  .hero {
+    flex-direction: column-reverse; /* imagem acima do texto */
+  }
+
+  .hero-content h1 {
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+  }
+.hero-image::after{
+  background: linear-gradient(to top, rgba(47, 1, 1, 1) 5%, rgba(47, 1, 1, 0.2) 100%);
+}
+  .hero-content p {
+    font-size: 0.8rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .button-hero {
+    font-size: 0.9rem !important;
+    padding: 10px 20px;
+  }
+
+  .hero-logo {
+    max-width: 150px;
+    margin-bottom: 8px;
+  }
+
+  .hero-image img {
+    max-height: 250px;
+  }
+}
+
+
+/* Botão hamburger fixo no canto superior esquerdo */
+/* ----------------------------------------
+   BOTÃO HAMBÚRGUER (os 3 riscos)
+---------------------------------------- */
+#menu-toggle {
+  position: fixed;               /* Fixa no canto da tela */
+  top: 15px;                     /* Distância do topo */
+  left: 15px;                    /* Distância da esquerda */
+  width: 30px;                   /* Largura do botão */
+  height: 25px;                  /* Altura do botão */
+  cursor: pointer;              /* Cursor de clique */
+  z-index: 1100;                /* Fica acima da sidebar */
+  display: none;                /* Escondido por padrão (só mostra na 1ª tela) */
+  flex-direction: column;       /* Um embaixo do outro */
+  justify-content: space-between; /* Espaçamento entre os riscos */
+}
+
+/* Mostra o botão apenas na primeira tela */
+body.primeira-tela #menu-toggle {
+  display: flex;
+}
+
+#menu-toggle span {
+  display: block;               /* Cada barra é um bloco */
+  height: 4px;                  /* Altura de cada barra */
+  background-color: #333;       /* Cor das barras (preto escuro) */
+  border-radius: 2px;           /* Bordas arredondadas */
+  transition: background-color 0.3s ease; /* Animação suave de cor */
+}
+
+#menu-toggle:hover span {
+  background-color: black;    /* Cor dourada ao passar o mouse */
+}
+
+/* ----------------------------------------
+   SIDEBAR (menu lateral)
+---------------------------------------- */
+.sidebar {
+  position: fixed;              /* Fixa na lateral da tela */
+  top: 0;                       /* Começa no topo */
+  left: -220px;                 /* Escondida fora da tela à esquerda */
+  width: 200px;                 /* Largura da barra quando visível */
+  height: 100vh;                /* Altura total da tela */
+  background-color: #f4f4f4;    /* Cor de fundo (cinza claro) */
+  overflow-x: hidden;           /* Esconde rolagem lateral */
+  transition: left 0.3s ease;   /* Animação suave ao aparecer/desaparecer */
+  padding-top: 80px;            /* Espaço no topo (abaixo do botão) */
+  box-sizing: border-box;       /* Inclui padding no cálculo de tamanho */
+  z-index: 1000;                /* Fica abaixo do botão */
+  display: none;                /* Escondida por padrão */
+}
+
+/* Mostra a sidebar apenas na primeira tela */
+body.primeira-tela .sidebar {
+  display: block;
+}
+
+/* Quando a sidebar recebe a classe .ativo (pelo JS), ela aparece */
+.sidebar.ativo {
+  left: 0;                      /* Move a barra para dentro da tela */
+}
+
+/* ----------------------------------------
+   LISTA DE LINKS DENTRO DO MENU
+---------------------------------------- */
+.sidebar ul {
+  list-style: none;             /* Remove marcadores de lista */
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  padding: 20px;                /* Espaço interno dos itens */
+  color: #333;                  /* Cor do texto */
+  white-space: nowrap;          /* Evita quebra de linha */
+  transition: background 0.3s, color 0.3s; /* Animação no hover */
+  cursor: pointer;              /* Cursor de clique */
+}
+
+.sidebar li:hover {
+  background-color: #ddd;       /* Fundo claro ao passar o mouse */
+  color: #2f0101 ;               /* Dourado no hover */
+}
+
+/* Links dentro dos itens da lista */
+.sidebar li a {
+  color: inherit;               /* Herda cor do item */
+  text-decoration: none;        /* Remove sublinhado */
+  display: block;               /* Ocupa toda a área do item */
+  width: 100%;
+  font-weight: bold;            /* Deixa o texto em negrito */
+  transition: color 0.3s ease;  /* Suaviza mudança de cor no hover */
+}
+
+.sidebar li a:hover {
+  color: #2f0101 ;               /* Dourado ao passar o mouse no link */
+}
+
+/* ----------------------------------------
+   RESPONSIVIDADE (telas pequenas)
+---------------------------------------- */
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;   /* Esconde a sidebar no celular */
+  }
+
+  #menu-toggle {
+    display: none;   /* Esconde o botão também no celular */
+  }
+}
+
+/* Lista com ícones */
+.icon-list {
+  list-style: none; /* Remove marcadores */
+  padding: 0;
+}
+/* ----------------------------------------
+/* SEÇÃO PILARES 
+---------------------------------------- */
+#pilares {
+  background: #adaaaa;          /* Cor de fundo semi-transparente do bloco inteiro */
+  color: white;                   /* Cor padrão do texto */
+  width: 100%;                    /* Ocupa toda a largura da tela */
+  padding: 0 0 px;             /* Espaço inferior de 100px, sem padding lateral */
+  box-sizing: border-box;        /* Inclui padding/borda dentro da largura total */
+}
+#espaco-extra {
+  background: #adaaaa; /* mesma cor do fundo da seção de cima */
+  height: 410px;         /* altura do espaço extra – ajuste como quiser */
+  width: 100%;
+  margin-top: -12px; /* sobrepõe para eliminar a linha vermelha */
+ 
+
+}
+
+/* Container geral dos pilares (lado esquerdo) */
+.pilares-container {
+  display: flex;                  /* Ativa o Flexbox */
+  flex-direction: column;         /* Organiza os elementos em coluna */
+  align-items: flex-start;        /* Alinha os itens à esquerda */
+  max-width: 500px;               /* Define a largura máxima igual à box dos pilares */
+  padding-left: 20px;             /* Espaço interno à esquerda */
+  box-sizing: border-box;         /* Padding e borda fazem parte do tamanho total */
+}
+
+.pilares-title {
+  position: relative;       /* ✅ Remove absoluto */
+  text-align: center;
+  font-size: 2rem;
+  color: white;
+  font-weight: bold;
+  margin: 0 0 40px 0;       /* ✅ Espaço embaixo do título */
+  font-family: "Aharoni", Arial, sans-serif;
+  width: 100%;              /* ✅ Ocupa largura total do container pai */
+  box-sizing: border-box;
+}
+
+.pillar-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* ✅ Centraliza título e pilares */
+  max-width: 500px;
+  box-sizing: border-box;
+}
+
+
+/* Container geral da seção dos pilares + imagem */
+.pillar-section {
+  display: flex;                  /* Flexbox para alinhamento lado a lado */
+  flex-direction: row-reverse;    /* Inverte a ordem: imagem à direita, pilares à esquerda */
+  width: 100%;                    /* Ocupa toda a largura da tela */
+  justify-content: flex-start;    /* Alinha os itens no início (à esquerda) */
+  align-items: flex-start;        /* Alinha os itens no topo */
+  gap: 100px;                     /* Espaçamento entre imagem e pilares */
+  box-sizing: border-box;         /* Inclui padding e borda no tamanho */
+    position: relative;
+}
+
+/* Container da imagem */
+.pillar-image {
+  max-width: 772px;               /* Largura máxima da imagem */
+  display: flex;                  /* Flex para centralizar a imagem dentro */
+  justify-content: center;        /* Centraliza horizontalmente a imagem */
+  align-items: flex-start;        /* Alinha a imagem ao topo */
+  margin-left: 170px;             /* Afasta a imagem da esquerda */
+  margin-bottom: 20px;            /* Espaço abaixo da imagem */
+  position: relative;             /* Permite usar ::after absoluto */
+  z-index: 0;                     /* Define o nível da camada */
+  overflow: visible;              /* Permite que elementos (como o degradê) "saiam" da caixa */
+}
+
+/* Imagem dentro do container */
+.pillar-image img {
+  width: 100%;                    /* Ocupa toda a largura do container */
+  display: block;                 /* Remove espaços em branco (display inline) */
+  position: relative;             /* Mantém a imagem empilhada corretamente */
+  z-index: 1;  
+  object-fit: cover                   /* Acima do container, mas abaixo do degradê */
+}
+
+/* Degradê sobre a parte de baixo da imagem */
+.pillar-image::after {
+  content: "";                    
+  position: absolute;             /* Posição absoluta dentro do container .pillar-image */
+  bottom: 0;                      /* Grudado na parte inferior */
+  left: 0;
+  width: 100%;                    /* Cobre toda a largura da imagem */
+  height: 60%;                    /* Altura do degradê (ajustável) */
+  background: linear-gradient(to top, rgba(173, 170, 170, 1) 0%, rgba(173, 170, 170, 0) 100%);
+  z-index: 2;                     /* Sobrepõe a imagem */
+  pointer-events: none;           /* Não bloqueia cliques ou interações na imagem */
+}
+
+
+
+/* BLOCO DOS PILARES (fica à direita) */
+.pillar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;                /* ✅ Espaçamento entre os pilares */
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;               /* ✅ Remove padding-top desnecessário */
+}
+
+/* ESTILO DAS CAIXAS DE CADA PILAR */
+.pillar-box {
+  width: 100%;                         /* Ocupar 100% da largura disponível do contêiner pai */
+  max-width: 500px;                    /* Limita a largura máxima do pilar para 500px */
+  height: 280px;                       /* Altura fixa de 280px para o pilar */
+  background: #4B0000;                 /* Cor de fundo bordô escuro */
+  color: white;                        /* Cor do texto: branco */
+  padding: 20px;                       /* Espaço interno de 20px em todos os lados (topo, direita, baixo, esquerda) */
+  border: 3px solid black;             /* Borda preta sólida com 3px de espessura */
+  border-radius: 12px;                 /* Cantos arredondados com raio de 12px */
+  box-shadow: 0 0 30px 10px rgba(139, 0, 0, 0.8); /* Sombra externa bordô brilhante (efeito de luz) */
+  transition: all 0.3s ease-in-out;    /* Transição suave de 0.3s para todas as propriedades animáveis */
+  box-sizing: border-box;             /* Inclui padding e borda no cálculo de largura/altura total */
+  overflow-wrap: break-word;          /* Quebra palavras longas para evitar overflow (vazamento de conteúdo) */
+  display: flex;                       /* Torna o contêiner flexível para alinhamento interno */
+  flex-direction: column;             /* Alinha os filhos verticalmente (de cima para baixo) */
+  justify-content: space-between;     /* Distribui o conteúdo igualmente com espaço entre os elementos (topo e base) */
+}
+/* Último pilar com tamanho diferente */
+.pillar-box.menor-altura {
+  height: 120px;     /* 🔁 Modifique para ajustar a altura desejada */
+  max-width: 500px;  /* 🔁 Modifique para ajustar a largura desejada */
+}
+
+.pillar-box:hover {
+  transform: translateY(-5px);
+ box-shadow: 0 0 50px 20px rgba(139, 0, 0, 1.0);  /* Luz bordô mais intensa no hover */
+}
+
+/* TÍTULO DENTRO DAS CAIXAS DE PILAR */
+.pillar-box h3 {
+  font-size: 17px;              /* Tamanho do título */
+  margin-bottom: 2px;          /* Espaço abaixo do título */
+  color: #f0f0f0;               /* Cor clara para contraste */
+}
+
+/* PARÁGRAFO DENTRO DAS CAIXAS DE PILAR */
+.pillar-box p {
+  font-size: 18px;              /* Tamanho do texto */
+  color: #ddd;                  /* Tom de cinza claro para leitura confortável */
+}
+.pillar-image {
+  order: 1;
+}
+.pillar-content {
+  order: 2;
+}
+
+@media (max-width: 768px) {
+  .pillar-section {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0px !important;
+    text-align: center !important;
+  }
+
+  .pillar-image {
+    max-width: 50% !important;
+    margin: 0 auto !important;
+    order: 1 !important;
+    position: relative !important;
+  }
+
+  .pillar-image img {
+    width: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+  }
+
+  .pillar-image::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 90%;
+    height: 60%;
+    background: linear-gradient(
+      to top,
+      rgba(173, 170, 170, 1) 0%,
+      rgba(173, 170, 170, 1) 50%,
+      rgba(173, 170, 170, 0.4) 80%,
+      rgba(173, 170, 170, 0) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .pillar-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 20px !important;   /* Espaço entre o título e os pilares */
+    order: 2 !important;
+  }
+
+  .pilares-title {
+    position: relative !important;
+    font-size: 1.4rem !important;
+    margin: 0 auto !important;
+    max-width: 90% !important;
+    text-align: center !important;
+    z-index: 2 !important;
+    padding: 0 !important;
+  }
+
+  .pillar-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;   /* Espaço entre os pilares */
+    width: 100% !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    padding-top: 0 !important;
+    order: 3 !important;
+  }
+
+  .pillar-box {
+    max-width: 90% !important;
+    min-height: 160px !important; 
+    height: auto !important;
+    padding: 10px !important;
+    font-size: 0.95rem !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+    .pillar-box.menor-altura {
+    min-height: 80px !important; /* ajuste conforme o visual desejado */
+  }
+   .pillar-box h3 {
+    font-size: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .pillar-box p {
+    font-size: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+} 
+/* Celulares menores — até 480px */
+@media (max-width: 480px) {
+  .pillar-section {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0px !important;
+    text-align: center !important;
+  }
+
+  .pillar-image {
+    max-width: 60% !important;
+    margin: 0 auto !important;
+    order: 1 !important;
+    position: relative !important;
+  }
+
+  .pillar-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 15px !important;
+    order: 2 !important;
+  }
+
+  .pilares-title {
+    position: relative !important;
+    font-size: 1.8rem !important;
+    margin: 0 auto !important;
+    max-width: 90% !important;
+    text-align: center !important;
+    z-index: 2 !important;
+    padding: 0 !important;
+  }
+
+  .pillar-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    padding-top: 0 !important;
+    order: 3 !important;
+  }
+
+  .pillar-box {
+    max-width: 90% !important;
+    height: auto !important;
+     min-height: 120px !important; 
+    padding: 8px !important;
+    font-size: 0.8rem !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+ .pillar-box.menor-altura {
+    min-height: 60px !important; /* ajuste conforme o visual desejado */
+ }
+  .pillar-box h3 {
+    font-size: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .pillar-box p {
+    font-size: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+
+@media (min-width: 800px) and (max-width: 1024px) {
+  .pillar-section {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0px !important;
+    text-align: center !important;
+  }
+
+  .pillar-image {
+    max-width: 38% !important;
+    margin: 0 auto !important;
+    order: 1 !important;
+    position: relative !important;
+  }
+    .pillar-image::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 90%;
+    height: 60%;
+    background: linear-gradient(
+      to top,
+      rgba(173, 170, 170, 1) 0%,
+      rgba(173, 170, 170, 1) 50%,
+      rgba(173, 170, 170, 0.4) 80%,
+      rgba(173, 170, 170, 0) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+
+  .pillar-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 25px !important;
+    order: 2 !important;
+  }
+
+  .pilares-title {
+    position: relative !important;
+    font-size: 1.8rem !important;
+    margin: 0 auto !important;
+    max-width: 90% !important;
+    text-align: center !important;
+    z-index: 2 !important;
+    padding: 0 !important;
+  }
+
+  .pillar-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    padding-top: 0 !important;
+    order: 3 !important;
+  }
+
+  .pillar-box {
+    max-width: 95% !important;
+    height: auto !important;
+    padding: 15px !important;
+    font-size: 1.4px !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+
+  .pillar-box h3 {
+    font-size: 17px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .pillar-box p {
+    font-size: 13px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .pillar-section {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    align-items: flex-start !important;
+    gap: 80px !important;
+    text-align: left !important;
+    justify-content: center !important;
+  }
+
+  .pillar-image {
+    max-width: 50% !important;
+    margin: 0 !important;
+    order: 1 !important;
+    position: relative !important;
+  }
+   .pillar-image::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 90%;
+    height: 60%;
+    background: linear-gradient(
+      to top,
+      rgba(173, 170, 170, 1) 0%,
+      rgba(173, 170, 170, 1) 40%,
+      rgba(173, 170, 170, 0.4) 70%,
+      rgba(173, 170, 170, 0) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .pillar-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    gap: 30px !important;
+    order: 2 !important;
+  }
+
+  .pilares-title {
+    position: relative !important;
+    font-size: 2rem !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    text-align: left !important;
+    z-index: 2 !important;
+    padding: 0 !important;
+  }
+
+  .pillar-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    width: 100% !important;
+    align-items: flex-start !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    order: 3 !important;
+  }
+
+  .pillar-box {
+    max-width: 500px !important;
+    height: auto !important;
+    padding: 20px !important;
+    font-size: 1rem !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+
+  .pillar-box h3 {
+    font-size: 18px !important;
+    margin: 0 0 10px 0 !important;
+    padding: 0 !important;
+  }
+
+  .pillar-box p {
+    font-size: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+
+/* ----------------------------------------
+  /* Benefit Boxes - pagina 3 
+---------------------------------------- */
+/* Container geral para a seção benefícios */
+.benefits-container {
+  width: 100vw;               /* largura total da viewport */
+  min-height: 100vh;          /* pelo menos altura total da viewport */
+  display: flex;
+  justify-content: center;    /* centraliza horizontalmente o grid */
+  padding: 100px 0;           /* espaçamento vertical */
+  box-sizing: border-box;
+}
+
+/* Grade das boxes de benefício */
+.benefit-grid {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, 280px);
+  grid-template-rows: 260px 270px 322px; /* 1ª linha 270px, 2ª 320px, 3ª 250px */
+  gap: 40px;
+  justify-content: center;
+  background-color: transparent;
+}
+
+/* Caixa individual de benefício */
+.benefit-box {
+  position: relative;
+  overflow: visible;
+  background: #adaaaa;
+  color: #2f0101;
+  padding: 40px 15px 15px;
+  border: 4px solid black;
+  border-radius: 12px;
+  text-align: center;
+   box-shadow: 0 0 10px #adaaaa; 
+  transition: all 0.3s ease-in-out;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.benefit-box:hover {
+  transform: translateY(-5px);
+   box-shadow: 0 0 25px #adaaaa;
+}
+
+/* Bolinha ícone que fica fora da caixa */
+.benefit-icon-img {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 70px;
+  background: #d2a26d;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.benefit-icon-img img {
+  width: 36px;
+  height: 36px;
+}
+
+.benefit-box h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.benefit-box h3 span {
+  color:#2f0101;
+}
+
+.benefit-box p {
+  font-size: 15px;
+  color: black;
+}
+
+/* Ajuste para seção benefícios */
+#beneficios {
+  width: 100%;
+  background-color: #2f0101; /* cor complementar, pode manter */
+  padding: 40px 0;
+  text-align: center;
+}
+
+#beneficios h2 {
+  margin-bottom: 60px;
+  color:#adaaaa;
+  font-weight: bold;
+  font-size: 36px;
+}
+
+#beneficios > div.half2 h2 {
+  margin: 0;
+  color: #adaaaa;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+}
+/* Espaço extra embaixo da seção benefícios */
+.benefits-extra-space {
+  width: 100%;
+  height: 370px;              /* ajuste a altura do espaço extra aqui */
+  background-color: #2f0101;  /* mesma cor cinza do fundo */
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas */
+    grid-auto-rows: auto;                 /* linhas se ajustam automaticamente */
+    gap: 30px 20px;                       /* espaçamento entre colunas e linhas */
+    padding: 20px 15px;
+    box-sizing: border-box;
+  }
+
+  .benefit-box {
+    padding: 20px 15px;
+    border-width: 2px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #adaaaa;
+    height: 100%; /* ajuda a manter altura uniforme */
+    box-sizing: border-box;
+  }
+
+  .beneficios-container h2 {
+    font-size: 30px !important;
+    margin: 15px 0;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .benefit-box h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .benefit-box p {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .benefit-icon-img {
+    top: -24px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .benefit-icon-img img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 767px) {
+  /* Ajuste da grid */
+  .benefit-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: unset;
+    grid-auto-rows: auto;
+    gap: 5px 7.5px;
+    padding: 0 5px;
+  }
+
+  /* Ajuste da box */
+  .benefit-box {
+    padding: 15px 7.5px 7.5px;
+    height: 100%;
+    border-width: 1.25px;
+    border-radius: 6px;
+    box-shadow: 0 0 5px #adaaaa;
+  }
+  .beneficios-container h2 {
+    font-size: 14px !important;
+    line-height: 1.2;
+    margin-bottom: 0px;
+    padding-top: 5px;     /* espaço acima do título */
+    padding-bottom:4px;   /* espaço abaixo do título */
+  }
+
+
+  /* Título interno (dentro da box) */
+  .benefit-box h3 {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  /* Texto do parágrafo dentro da box */
+  .benefit-box p {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+
+  /* Ícone dentro da box */
+  .benefit-icon-img {
+    top: -14px;
+    width: 27.5px;
+    height: 27.5px;
+  }
+
+  .benefit-icon-img img {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (width: 375px) {
+  .beneficios-container {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .beneficios-container h2 {
+    font-size: 14px !important;
+    line-height: 1.2;
+    margin: 0;
+    padding-top: 5px;     /* ajuste fino para o iPhone 11 Pro */
+    padding-bottom: 4px;
+  }
+
+  .benefit-grid {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .benefit-box {
+    padding: 12px 7.5px 0px;
+    height: 100%;
+    border-width: 1.25px;
+    border-radius: 6px;
+    box-shadow: 0 0 5px #adaaaa;
+  }
+
+  .benefit-box h3 {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .benefit-box p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .benefit-icon-img {
+    top: -14px;
+    width: 27.5px;
+    height: 27.5px;
+  }
+
+  .benefit-icon-img img {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (min-width: 428px) and (max-width: 766px)  {
+
+  /* Grid responsiva */
+  .benefit-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: unset;
+    grid-auto-rows: auto;
+    gap: 14px 8px;
+    padding: 0 10px;
+  }
+
+  /* Box interna */
+  .benefit-box {
+    padding: 12px 8px 2px;
+    height: 100%;
+    border-width: 1px;
+    border-radius: 6px;
+    box-shadow: 0 0 4px #adaaaa;
+  }
+
+  /* Título externo */
+  .beneficios-container h2 {
+    font-size: 16px !important;
+    line-height: 1.2;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    padding: 0 14px;
+  }
+
+  /* Título dentro da box */
+  .benefit-box h3 {
+    font-size: 13px;
+    margin-bottom: 0px;
+  }
+
+  /* Texto do parágrafo */
+  .benefit-box p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  /* Ícone */
+  .benefit-icon-img {
+    top: -13px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .benefit-icon-img img {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+
+
+
+
+/* ----------------------------------------
+  SOBRE MIM
+---------------------------------------- */
+
+/* Seção Sobre */
+#sobre {
+  background: #adaaaa; /* Define fundo cinza claro para a seção */
+  width: 100%; /* Faz a seção ocupar toda a largura da tela */
+  text-align: center; /* Centraliza textos diretos dentro da seção */
+  box-sizing: border-box; /* Inclui padding e borda no cálculo da largura total */
+}
+
+/* Título principal da seção */
+#sobre h2 {
+  color: #2f0101; /* Cor vinho escuro no texto */
+  font-size: 40px; /* Tamanho grande para destaque */
+  font-weight: bold; /* Deixa o texto em negrito */
+  margin-bottom: 40px; /* Espaço abaixo do título */
+  width: 100%; /* Ocupa toda a largura do container */
+  text-align: center; /* Centraliza o título */
+}
+
+/* Container flex que alinha imagem e texto */
+.sobre-container {
+  display: flex; /* Usa Flexbox para alinhamento lado a lado */
+  justify-content: center; /* Centraliza horizontalmente imagem e texto */
+  align-items: center; /* Centraliza verticalmente */
+  gap: 80px; /* Espaço entre a imagem e o bloco de texto */
+  max-width: 1200px; /* Limita a largura máxima para manter legibilidade */
+  margin: 0 auto; /* Centraliza o container na tela */
+  flex-wrap: nowrap; /* Mantém os itens lado a lado em telas grandes (sem quebra) */
+}
+
+/* Imagem com bordas arredondadas */
+.sobre-img img {
+  width: 400px; /* Define a largura da imagem */
+  height: auto; /* Mantém a proporção original da imagem */
+  object-fit: cover; /* Preenche o espaço mantendo proporção (corta se necessário) */
+  border-radius: 300px; /* Deixa os cantos arredondados (oval suave) */
+  box-shadow: 0 10px 14px rgba(0, 0, 0, 0.15); /* Sombra para destacar a imagem */
+   box-sizing: border-box;
+}
+
+/* Container de texto */
+.sobre-texto {
+  max-width: 600px; /* Limita a largura para melhor leitura */
+  text-align: left; /* Alinha o texto à esquerda */
+
+}
+
+/* Nome ou subtítulo dentro do texto */
+.sobre-texto h3 {
+  font-size: 28px; /* Tamanho médio/grande para destaque */
+  color: #2f0101; /* Cor vinho escuro */
+  margin-bottom: 15px; /* Espaço abaixo do subtítulo */
+  text-align: center; /* Centraliza apenas o subtítulo */
+  box-sizing: border-box;
+}
+
+/* Parágrafo do texto */
+.sobre-texto p {
+  font-size: 20px; /* Tamanho confortável para leitura */
+  color: black; /* Cor do texto */
+  line-height: 1.6; /* Espaçamento entre linhas para facilitar a leitura */
+  text-align: justify; /* Justifica o texto para visual limpo */
+  box-sizing: border-box;
+}
+/* RESPONSIVIDADE COMPLETA UNIFORME */
+
+@media (max-width: 1024px) {
+  #sobre {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    box-sizing: border-box;
+  }
+
+  .sobre-container {
+    display: flex;
+    flex-direction: column; /* empilha */
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 25px;
+    max-width: 95%;
+    width: 100%;
+    text-align: center;
+  }
+
+  #sobre h2 {
+    font-size: clamp(24px, 5vw, 32px);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .sobre-img img {
+    width: clamp(160px, 45vw, 222px); /* adapta proporcionalmente */
+    height: auto;
+    object-fit: cover;
+    border-radius: 300px;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .sobre-texto {
+    max-width: 95%; /* libera para ocupar mais largura */
+    width: 100%;
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .sobre-texto h3 {
+    font-size: clamp(18px, 4.5vw, 24px);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .sobre-texto p {
+    font-size: clamp(10px, 4vw, 17px);
+    line-height: 1.5;
+    text-align: justify;
+    max-width: 100%;
+    word-wrap: break-word;
+  }
+}
+@media (max-width: 768px) {
+  #sobre h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  .sobre-container {
+    flex-direction: column; /* mantém empilhado */
+    align-items: center;
+    gap: 30px;
+    padding: 0 15px;
+    text-align: center;
+  }
+
+  .sobre-img img {
+    width: 250px;
+    border-radius: 180px;
+  }
+
+  .sobre-texto {
+    max-width: 95%;
+    text-align: center;
+  }
+
+  .sobre-texto h3 {
+    font-size: 22px;
+  }
+
+  .sobre-texto p {
+    font-size: 17px;
+    text-align: justify;
+  }
+}
+@media (max-width: 480px) {
+  #sobre h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+  }
+
+  .sobre-container {
+    flex-direction: column; /* mantém empilhado */
+    align-items: center;
+    gap: 17px;
+    padding: 0 5px;
+    text-align: center;
+  }
+
+  .sobre-img img {
+    width: 100px;
+    border-radius: 150px;
+  }
+
+  .sobre-texto {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .sobre-texto h3 {
+    font-size: 13px;
+  }
+
+  .sobre-texto p {
+    font-size: 11px;
+    text-align: justify;
+  }
+}
+
+/* Para telas acima de 1024px */
+@media (min-width: 1025px) and (max-width: 1600px) {
+  #sobre {
+    min-height: auto; /* adapta altura ao conteúdo */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+  }
+
+  .sobre-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap; /* permite quebra se necessário */
+    gap: 50px; /* espaço entre imagem e texto */
+    max-width: 1200px;
+    width: 95%; /* permite mais espaço em telas menores */
+    text-align: left;
+  }
+
+  #sobre h2 {
+    font-size: 34px; /* levemente reduzido */
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .sobre-img img {
+    width: clamp(300px, 20vw, 80px); /* adapta tamanho da imagem ao viewport */
+    height: auto;
+    object-fit: cover;
+    border-radius: 300px;
+    box-shadow: 0 10px 14px rgba(0, 0, 0, 0.15);
+  }
+
+  .sobre-texto {
+    flex: 1 1 400px; /* libera para ocupar mais largura */
+    max-width: 600px;
+    text-align: left;
+    padding: 0 10px;
+  }
+
+  .sobre-texto h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .sobre-texto p {
+    font-size: clamp(8px, 2.5vw, 17px); /* cresce e diminui conforme a tela */
+    line-height: 1.5;
+    text-align: justify;
+    max-width: 100%;
+    word-wrap: break-word;
+  }
+}
+
+
+
+
+/* ----------------------------------------
+  CURSOS
+---------------------------------------- */
+/* 🌟 Seção geral dos cursos */
+#cursos {
+  height: 800px;
+  padding: 60px 20px;
+  background: #2f0101;                    /* Fundo claro */
+  box-sizing: border-box;
+  width: 100%;
+  margin-left: calc(50% - 50vw);          /* Centraliza com largura total */
+  text-align: center;
+}
+
+/* 📅 Título da seção */
+#cursos h2 {
+  color: #7a7a7a;                         /* Cor bordô vinho */
+  font-size: 34px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  
+}
+
+/* 📋 Grade de 4 colunas para os cursos */
+#cursos .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 4 colunas */
+  gap: 30px;
+  justify-items: center;
+  align-items: start;
+  
+}
+
+/* 🏢 Cada bloco de curso */
+#cursos .grid-3 > div {
+  background: #adaaaa;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 100%;
+  max-width: 280px;
+  box-sizing: border-box;
+  text-align: left;
+  border: 4px solid black;
+}
+
+/* 📖 Subtítulo do curso */
+#cursos .grid-3 h3 {
+  font-size: 20px;
+  color: #2f0101;
+  margin-bottom: 10px;
+}
+
+/* 📄 Descrição do curso */
+#cursos .grid-3 p {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* 📸 Imagem do curso */
+#cursos .grid-3 img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* 📆 Informativos abaixo da imagem (nível, tempo, certificado, etc) */
+#cursos .grid-3 .detalhes {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+/* 📆 Para cada item descritivo */
+#cursos .grid-3 .detalhes span {
+  display: block;
+  margin-bottom: 4px;
+}
+@media (max-width: 1024px) {
+  #cursos {
+min-height: fit-content;
+
+  }
+  #cursos h2 {
+    font-size: clamp(26px, 4vw, 32px);
+    margin-bottom: 30px;
+  }
+
+  #cursos .grid-3 {
+    grid-template-columns: repeat(2, 1fr); /* Reduz para 2 colunas */
+    gap: 24px;
+  }
+
+  #cursos .grid-3 > div {
+    max-width: 320px;
+    padding: 18px;
+  }
+
+  #cursos .grid-3 h3 {
+    font-size: clamp(18px, 3vw, 20px);
+  }
+
+  #cursos .grid-3 p {
+    font-size: clamp(13px, 2.5vw, 14px);
+  }
+
+  #cursos .grid-3 .detalhes {
+    font-size: clamp(12px, 2.2vw, 13px);
+  }
+}
+@media (max-width: 768px) {
+  #cursos {
+    padding: 40px 16px;
+  min-height: fit-content;
+  }
+
+  #cursos h2 {
+    font-size: clamp(22px, 5vw, 28px);
+    margin-bottom: 24px;
+  }
+
+  #cursos .grid-3 {
+    grid-template-columns: 1fr; /* Empilha tudo em 1 coluna */
+    gap: 20px;
+  }
+
+  #cursos .grid-3 > div {
+    max-width: 95%;
+    width: 100%;
+    padding: 16px;
+    text-align: center;
+  }
+
+  #cursos .grid-3 h3 {
+    font-size: clamp(17px, 4.5vw, 20px);
+    margin-bottom: 8px;
+  }
+
+  #cursos .grid-3 p {
+    font-size: clamp(13px, 4vw, 14px);
+  }
+
+  #cursos .grid-3 .detalhes {
+    font-size: clamp(12px, 3.5vw, 13px);
+    text-align: center;
+  }
+
+  #cursos .grid-3 img {
+    height: 150px;
+  }
+}
+@media (max-width: 480px) {
+  #cursos {
+    padding: 30px 12px;
+  }
+
+  #cursos h2 {
+    font-size: clamp(20px, 6vw, 24px);
+    margin-bottom: 20px;
+  }
+
+  /* Transforma em carrossel */
+  #cursos .grid-3 {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding-bottom: 10px;
+    scroll-padding: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #cursos .grid-3 > div {
+    flex: 0 0 98%; /* cada card ocupa quase toda a tela */
+    scroll-snap-align: start;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  #cursos .grid-3::after {
+  content: '⬅️ deslize ➡️';
+  font-size: 13px;
+  color: #aaa;
+  text-align: center;
+  display: block;
+  margin-top: 12px;
+}
+
+  #cursos .grid-3 h3 {
+    font-size: clamp(16px, 5vw, 18px);
+  }
+
+  #cursos .grid-3 p {
+    font-size: clamp(13px, 5vw, 14px);
+  }
+
+  #cursos .grid-3 .detalhes {
+    font-size: clamp(11px, 4.2vw, 13px);
+  }
+
+  #cursos .grid-3 img {
+    height: 140px;
+  }
+}
+
+
+
+/* ----------------------------------------
+  FORMULARIO!!
+---------------------------------------- */
+
+/* Seção principal do formulário com fundo escuro e texto branco */
+#formulario {
+  background: #adaaaa;       
+  color: white;              
+  padding: 80px 20px;         
+}
+.formulario-extra-space {
+  background-color: #adaaaa;                
+  width: 100%;
+  height: 180px;    
+  margin-top: -5px;       
+}
+
+/* Container principal que divide a imagem e o formulário */
+.form-container {
+  display: flex;              
+  justify-content: space-between; 
+  align-items: center;        
+  max-width: 1200px;         
+  margin: 0 auto;    
+  gap: 200px;                 
+  flex-wrap: wrap;          
+}
+
+/* Bloco da esquerda: imagem */
+.form-image {
+  flex: 1;                    
+  min-width: 250px;           
+}
+
+/* Estilo da imagem */
+.form-degrade-wrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 650px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.form-degrade-wrapper img {
+  width: 100%;
+  max-width: 650px;
+  border-radius: 20px;
+  display: block;
+  position: relative;
+  z-index: 0;
+}
+
+/* Degradê ao redor da imagem: topo, fundo e lado direito */
+.form-degrade-wrapper::before {
+  content: "";
+  position: absolute;
+
+  /* Faz o degradê "transbordar" para fora da imagem */
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+
+  border-radius: 40px;
+  z-index: 2;
+  pointer-events: none;
+
+  background: 
+    /* Lado direito */
+    linear-gradient(
+      to left,
+      rgba(173, 170, 170, 1) 10%,   /* quase opaco */
+      rgba(173, 170, 170, 0.5) 20%,
+      rgba(173, 170, 170, 0.1) 35%,
+      rgba(173, 170, 170, 0) 45%
+    ),
+    /* Parte inferior */
+    linear-gradient(
+      to top,
+      rgba(173, 170, 170, 1) 10%,
+      rgba(173, 170, 170, 0.5) 20%,
+      rgba(173, 170, 170, 0.1) 35%,
+      rgba(173, 170, 170, 0) 45%
+    ),
+    /* Parte superior */
+    linear-gradient(
+      to bottom,
+      rgba(173, 170, 170, 1) 10%,
+      rgba(173, 170, 170, 0.5) 20%,
+      rgba(173, 170, 170, 0.1) 35%,
+      rgba(173, 170, 170, 0) 45%
+    );
+}
+
+
+/* Bloco da direita: caixa do formulário */
+.form-info {
+  background-color: #2f0101;  /* Fundo escuro da caixa */
+  border: 3px solid black;  /* Borda grossa bordô/vinho */
+  border-radius: 18px;        /* Cantos arredondados */
+  padding: 40px 30px;         /* Espaço interno da caixa */
+  font-family: 'Poppins', sans-serif; /* Fonte limpa e moderna */
+
+  max-width: 550px;           /* Caixa mais larga (aumentei de 420px para 550px) */
+  min-height: 600px;          /* Caixa mais alta (aumentei de 600px para 650px) */
+  margin-left: auto;          /* Alinha a caixa à direita */
+  box-sizing: border-box;     /* Inclui o padding dentro da largura total */
+  box-shadow: 0 0 30px 10px rgba(139, 0, 0, 0.8); /* Sombra externa bordô brilhante (efeito de luz) */
+  transition: all 0.3s ease-in-out;
+  display: flex;              /* Permite alinhar conteúdo verticalmente */
+  flex-direction: column;     /* Organiza conteúdo de cima para baixo */
+  justify-content: space-between; /* Mantém espaço entre topo e formulário */
+}
+
+
+/* Título do formulário */
+.form-info h2 {
+  color: #7a7a7a;            
+  font-size: 28px;          
+  margin-bottom: 10px;       
+  font-weight: 700;         
+}
+
+/* Parágrafo explicativo abaixo do título */
+.form-info p {
+  font-size: 16px;            
+  color: #eee;                
+  margin-bottom: 20px;      
+}
+
+/* Formulário posicionado na parte de baixo da caixa */
+.form-info form {
+  margin-top: auto;          
+}
+
+/* Estilos comuns para os campos de entrada, selects e botão */
+form input,
+form select,
+form button {
+  display: block;           
+  width: 100%;            
+  margin-bottom: 16px;      
+  padding: 12px;              
+  border-radius: 8px;         
+  border: none;              
+  box-sizing: border-box;    
+  font-size: 16px;           
+  font-family: inherit;     
+}
+
+/* Campos de entrada e select: fundo branco e texto preto */
+form input,
+form select {
+  background: white;         
+  color: #000;                
+}
+
+/* Estilo do botão de envio */
+form button {
+  background-color: #7a7a7a; 
+  color: white;              
+  font-weight: bold;          
+  cursor: pointer;            
+  transition: background 0.3s ease; 
+}
+
+/* Efeito ao passar o mouse sobre o botão */
+form button:hover {
+  background-color: black;  
+}
+/* Campo de texto (textarea) com mesmo estilo dos inputs */
+form textarea {
+  display: block;            
+  width: 100%;               
+  margin-bottom: 16px;        
+  padding: 12px;             
+  border-radius: 8px;         
+  border: none;              
+  box-sizing: border-box;    
+  font-size: 16px;           
+  font-family: inherit;      
+  background: white;         
+  color: #000;                
+  resize: vertical;         
+  min-height: 100px;          
+}
+
+
+@media (max-width: 480px) {
+  #formulario {
+    padding-top: 15px !important; /* Reduz bastante o padding no topo */
+    padding-bottom: 60px;
+  }
+  /* Container ainda em coluna */
+  .form-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 10px;
+    align-items: center;
+  }
+
+  /* Bloco da imagem com altura menor e sem espaço acima */
+ .form-image {
+    width: 100%;
+    margin: 0; /* Remove margem em cima e embaixo */
+    padding: 0; /* Remove espaçamentos internos */
+    display: flex;
+    justify-content: center;
+  }
+  .form-degrade-wrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 190px;
+  border-radius: 20px;
+  overflow: visible; 
+}
+
+.form-degrade-wrapper img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 20px;
+  display: block;
+  position: relative;
+  z-index: 0;
+}
+
+/* Degradê ao redor da imagem: topo, fundo e lado direito */
+.form-degrade-wrapper::before {
+  content: "";
+  position: absolute;
+
+  /* Faz o degradê "transbordar" internamente */
+  top: -5%;
+  left: -8%;
+  width: 110%;
+  height: 110%;
+
+  border-radius: 40px; /* mais arredondado por conta do tamanho maior */
+  z-index: 2;
+  pointer-events: none;
+
+  background: 
+    /* Lado direito */
+    linear-gradient(
+      to left,
+      rgba(173, 170, 170, 1) 5%,   /* quase opaco */
+      rgba(173, 170, 170, 0.5) 20%,
+      rgba(173, 170, 170, 0.1) 35%,
+      rgba(173, 170, 170, 0) 45%
+    ),
+    /* Parte inferior */
+    linear-gradient(
+      to top,
+      rgba(173, 170, 170, 1) 5%,
+      rgba(173, 170, 170, 0.5) 20%,
+      rgba(173, 170, 170, 0.1) 35%,
+      rgba(173, 170, 170, 0) 45%
+    ),
+    /* Parte superior */
+    linear-gradient(
+      to bottom,
+      rgba(173, 170, 170, 1) 5%,
+      rgba(173, 170, 170, 0.5) 20%,
+      rgba(173, 170, 170, 0.1) 35%,
+      rgba(173, 170, 170, 0) 45%
+    );
+}
+
+  .form-info {
+  margin-top: 20px; /* cria espaço acima do formulário */
+  max-width: 100%;
+  min-height: auto;
+  padding: 15px 12px; /* menor padding interno */
+  margin-left: 0;
+  box-shadow: 0 0 16px 4px rgba(139, 0, 0, 0.6);
+  border-radius: 14px; /* borda um pouco menor para compactar visualmente */
+}
+
+.form-info h2 {
+  font-size: 20px; /* menor título */
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.form-info p {
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.form-info form {
+  margin-top: 8px; /* espaço menor acima do form */
+}
+
+/* Inputs e botões mais compactos */
+form input,
+form select,
+form textarea,
+form button {
+  font-size: 13px;
+  padding: 10px;
+}
+
+/* Espaço inferior reduzido */
+.formulario-extra-space {
+  height: 445px; /* bem menor */
+}
+}
+@media (max-width: 768px)and (min-width: 481px) {
+  #formulario {
+    padding-top: 25px !important; /* um pouco maior que mobile */
+    padding-bottom: 70px;
+  }
+
+  .form-container {
+    flex-direction: column;
+    gap: 30px;
+    padding: 0 15px;
+    align-items: center;
+  }
+
+  .form-image {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .form-degrade-wrapper {
+    position: relative;
+    display: inline-block;
+    max-width: 300px;
+    border-radius: 20px;
+    overflow: visible;
+  }
+
+  .form-degrade-wrapper img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 20px;
+    display: block;
+    position: relative;
+    z-index: 0;
+  }
+
+  .form-degrade-wrapper::before {
+    content: "";
+    position: absolute;
+
+    /* Degradê transbordando levemente */
+    top: -8%;
+    left: -10%;
+    width: 120%;
+    height: 125%;
+
+    border-radius: 40px;
+    z-index: 2;
+    pointer-events: none;
+
+    background:
+      /* Lado direito */
+      linear-gradient(
+        to left,
+        rgba(173, 170, 170, 1) 5%,
+        rgba(173, 170, 170, 0.5) 20%,
+        rgba(173, 170, 170, 0.1) 35%,
+        rgba(173, 170, 170, 0) 45%
+      ),
+      /* Parte inferior */
+      linear-gradient(
+        to top,
+        rgba(173, 170, 170, 1) 5%,
+        rgba(173, 170, 170, 0.5) 20%,
+        rgba(173, 170, 170, 0.1) 35%,
+        rgba(173, 170, 170, 0) 45%
+      ),
+      /* Parte superior */
+      linear-gradient(
+        to bottom,
+        rgba(173, 170, 170, 1) 5%,
+        rgba(173, 170, 170, 0.5) 20%,
+        rgba(173, 170, 170, 0.1) 35%,
+        rgba(173, 170, 170, 0) 45%
+      );
+  }
+
+  .form-info {
+    margin-top: 25px;
+    max-width: 100%;
+    min-height: auto;
+    padding: 20px 18px;
+    margin-left: 0;
+    box-shadow: 0 0 16px 4px rgba(139, 0, 0, 0.6);
+    border-radius: 14px;
+  }
+
+  .form-info h2 {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .form-info p {
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .form-info form {
+    margin-top: 10px;
+  }
+
+  form input,
+  form select,
+  form textarea,
+  form button {
+    font-size: 14px;
+    padding: 11px;
+  }
+
+  .formulario-extra-space {
+    height: 470px;
+  }
+}
+@media (max-width: 1024px)and (min-width: 820px) {
+  #formulario {
+    padding-top: 50px !important; /* Aumentado o espaço no topo */
+    padding-bottom: 70px;
+  }
+
+  .form-container {
+    flex-direction: column;
+    gap: 80px; /* GAP maior entre imagem e formulário */
+    padding: 0 20px;
+    align-items: center;
+  }
+
+  .form-image {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .form-degrade-wrapper {
+    position: relative;
+    display: inline-block;
+    max-width: 350px; /* Tamanho maior da imagem */
+    border-radius: 20px;
+    overflow: visible;
+  }
+
+  .form-degrade-wrapper img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    display: block;
+    position: relative;
+    z-index: 0;
+  }
+
+  .form-degrade-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -6%;
+    left: -8%;
+    width: 115%;
+    height: 115%;
+    border-radius: 40px;
+    z-index: 2;
+    pointer-events: none;
+    background: 
+      linear-gradient(to left, rgba(173, 170, 170, 1) 5%, rgba(173, 170, 170, 0.5) 20%, rgba(173, 170, 170, 0.1) 35%, rgba(173, 170, 170, 0) 45%),
+      linear-gradient(to top, rgba(173, 170, 170, 1) 5%, rgba(173, 170, 170, 0.5) 20%, rgba(173, 170, 170, 0.1) 35%, rgba(173, 170, 170, 0) 45%),
+      linear-gradient(to bottom, rgba(173, 170, 170, 1) 5%, rgba(173, 170, 170, 0.5) 20%, rgba(173, 170, 170, 0.1) 35%, rgba(173, 170, 170, 0) 45%);
+  }
+
+  .form-info {
+    margin-top: 0;
+    max-width: 100%; /* AUMENTADO */
+    min-height: auto;
+    padding: 35px 30px; /* AUMENTADO */
+    margin-left: 0;
+    box-shadow: 0 0 16px 4px rgba(139, 0, 0, 0.6);
+    border-radius: 16px;
+  }
+
+  .form-info h2 {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .form-info p {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .form-info form {
+    margin-top: 12px;
+  }
+
+  form input,
+  form select,
+  form textarea,
+  form button {
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  .formulario-extra-space {
+    height: 450px;
+  }
+}
+@media (max-width: 1600px)and (min-width: 1025px) {
+  #formulario {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .form-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px; /* distância entre imagem e formulário */
+    padding: 0 40px;
+  }
+
+  .form-image {
+    width: 70%;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .form-degrade-wrapper {
+    position: relative;
+    display: inline-block;
+    max-width: 500px;
+    border-radius: 20px;
+    overflow: visible;
+  }
+
+  .form-degrade-wrapper img {
+    width: 100%;
+    border-radius: 20px;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-degrade-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: -12%;
+    width: 125%;
+    height: 125%;
+    border-radius: 40px;
+    z-index: 2;
+    pointer-events: none;
+
+    background: 
+      /* Lado direito */
+      linear-gradient(
+        to left,
+        rgba(173, 170, 170, 1) 15%,
+        rgba(173, 170, 170, 0.5) 22%,
+        rgba(173, 170, 170, 0.1) 40%,
+        rgba(173, 170, 170, 0) 45%
+      ),
+      /* Parte inferior */
+      linear-gradient(
+        to top,
+        rgba(173, 170, 170, 1) 15%,
+        rgba(173, 170, 170, 0.5) 22%,
+        rgba(173, 170, 170, 0.1) 40%,
+        rgba(173, 170, 170, 0) 45%
+      ),
+      /* Parte superior */
+      linear-gradient(
+        to bottom,
+        rgba(173, 170, 170, 1) 15%,
+        rgba(173, 170, 170, 0.5) 22%,
+        rgba(173, 170, 170, 0.1) 40%,
+        rgba(173, 170, 170, 0) 45%
+      );
+  }
+
+  .form-info {
+    width: 50%;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 16px 4px rgba(139, 0, 0, 0.6);
+  }
+
+  .form-info h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  .form-info p {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .form-info form {
+    margin-top: 20px;
+  }
+
+  form input,
+  form select,
+  form textarea,
+  form button {
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  .formulario-extra-space {
+    height: 300px;
+  }
+}
+
+
+
+/* ----------------------------------------
+   OQ TE ESPERA NAS AULAS
+---------------------------------------- */
+/* Container principal da seção galeria-aulas */
+#galeria-aulas {
+  padding: 60px 20px;                      /* Espaçamento interno vertical e horizontal */
+  background: #2f0101;                     /* Cor de fundo bege clara */
+  box-sizing: border-box;                  /* Inclui padding e bordas no cálculo da largura */
+  width: 100vw;                            /* Ocupa 100% da largura da viewport */
+  margin-left: calc(50% - 50vw);           /* Centraliza a seção mesmo com scroll horizontal */
+}
+
+/* Container interno que limita a largura máxima */
+#galeria-aulas .container {
+  max-width: 1200px;                       /* Largura máxima do conteúdo */
+  margin: auto;                           /* Centraliza horizontalmente */
+}
+
+/* Título da seção */
+#galeria-aulas h2 {
+  text-align: center;                     /* Centraliza o texto */
+  margin-bottom: 80px;                    /* Espaço abaixo do título */
+  color: #7a7a7a;                        /* Cor do texto (bordô) */
+  font-size: 36px;                       /* Tamanho da fonte */
+  font-weight: bold;                     /* Fonte em negrito */
+}
+
+/* Container do slider/carrossel */
+#galeria-aulas .slider {
+  position: relative;                     /* Para posicionar os botões do slider */
+  overflow: visible;                      /* Permite que elementos saiam do container */
+  max-width: 100%;                        /* Largura máxima do slider */
+}
+
+/* Container que esconde o overflow para a área visível das imagens */
+#galeria-aulas .slides-container {
+  overflow: hidden;                       /* Esconde o conteúdo que passa da área */
+  width: 100%;                           /* Ocupa toda a largura do container pai */
+  max-width: 1200px;                     /* Limita a largura máxima */
+  margin: auto;                          /* Centraliza horizontalmente */
+  box-sizing: border-box;                /* Considera padding e bordas no cálculo */
+}
+
+/* Container flexível que mantém as imagens em linha e permite transições */
+#galeria-aulas .slides {
+  display: flex;                         /* Exibe as imagens em linha */
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Animação suave */
+  will-change: transform;                /* Otimiza o desempenho da animação */
+}
+
+/* Estilo das imagens dentro do carrossel */
+/* Aumentei o tamanho das imagens para ocupar um pouco mais de espaço, mantendo o espaçamento */
+#galeria-aulas .slides img {
+  flex: 0 0 calc((100% - 60px) / 3);    /* 3 imagens com 30px total de margem entre elas (20px*2) */
+  margin-right: 20px;                    /* Espaço maior entre as imagens */
+  border-radius: 8px;                    /* Bordas arredondadas */
+  object-fit: cover;                     /* Corta a imagem para preencher o espaço */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);/* Sombra leve para dar profundidade */
+  cursor: pointer;                      /* Cursor muda para indicar que pode clicar */
+  user-select: none;                    /* Impede seleção do usuário */
+  
+  max-width: 100%;                      /* Não ultrapassa a largura do container */
+  height: auto;                         /* Mantém a proporção natural */
+  max-height: 500px;                    /* Aumentei a altura máxima para imagens maiores */
+  box-sizing: border-box;               /* Garante cálculo correto do tamanho */
+}
+
+/* Remove a margem direita da última imagem para não criar espaço extra */
+#galeria-aulas .slides img:last-child {
+  margin-right: 0;
+}
+
+/* Estilo dos botões de navegação do carrossel */
+#galeria-aulas .slider button {
+  position: absolute;                   /* Posicionamento absoluto para ficar sobre as imagens */
+  top: 50%;                            /* Centraliza verticalmente */
+  transform: translateY(-50%);         /* Ajuste fino para o centro */
+  background: none;                    /* Fundo transparente */
+  border: none;                       /* Sem bordas */
+  color: black;                      /* Cor preta */
+  font-size: 40px;                   /* Tamanho grande para melhor visibilidade */
+  padding: 0 15px;                   /* Espaço interno horizontal */
+  cursor: pointer;                  /* Cursor de clique */
+  user-select: none;                /* Impede seleção do botão */
+  z-index: 10;                     /* Garante que fique acima das imagens */
+  display: flex;                   /* Facilita centralização do conteúdo */
+  align-items: center;             /* Centraliza verticalmente */
+  justify-content: center;         /* Centraliza horizontalmente */
+}
+
+/* Botão "anterior" posicionado à esquerda */
+#galeria-aulas .prev {
+  left: -70px;                     /* Posicionado fora da área do slider */
+  z-index: 10;
+}
+
+/* Botão "próximo" posicionado à direita */
+#galeria-aulas .next {
+  right: -60px;                    /* Posicionado fora da área do slider */
+  z-index: 10;
+}
+
+/* Efeito hover nos botões */
+#galeria-aulas .slider button:hover {
+  color: #555;                    /* Cor cinza escuro ao passar o mouse */
+}
+@media (max-width: 480px) {
+  #galeria-aulas {
+    padding: 40px 10px;
+  }
+
+  #galeria-aulas h2 {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  #galeria-aulas .slider {
+    max-width: 100%;
+  }
+
+  #galeria-aulas .slides-container {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #galeria-aulas .slides-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  #galeria-aulas .slides {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0; /* Remove o espaçamento entre imagens */
+  }
+
+  #galeria-aulas .slides img {
+    flex: 0 0 100%;                  /* Cada imagem ocupa 100% da largura da viewport */
+    scroll-snap-align: start;       /* Alinha o início da imagem com o início do contêiner */
+    max-height: 450px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  #galeria-aulas .slider button {
+    display: none;
+  }
+}
+@media (min-width: 481px) and (max-width: 1024px) {
+  #galeria-aulas {
+    padding: 40px 20px;
+  }
+
+  #galeria-aulas h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  #galeria-aulas .slider {
+    max-width: 100%;
+  }
+
+  #galeria-aulas .slides-container {
+    max-width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #galeria-aulas .slides-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  #galeria-aulas .slides {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  #galeria-aulas .slides img {
+    flex: 0 0 50%;                  /* Duas imagens lado a lado */
+    scroll-snap-align: start;
+    max-height: 500px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  #galeria-aulas .slider button {
+    display: none;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1440px){
+  #galeria-aulas {
+    padding: 40px 20px;
+    position: relative;
+  }
+
+  #galeria-aulas h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+
+  #galeria-aulas .slider {
+    max-width: 100%;
+    position: relative;
+  }
+
+  #galeria-aulas .slides-container {
+    max-width: 100%;
+    overflow: hidden;
+    display: flex;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #galeria-aulas .slides-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  #galeria-aulas .slides {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  #galeria-aulas .slides img {
+    flex: 0 0 calc(100% / 3);
+    scroll-snap-align: start;
+    max-height: 500px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+#galeria-aulas .slider button {
+  background: none;       /* Remove fundo */
+  color: black;           /* Cor da seta */
+  border: none;           /* Sem borda */
+  font-size: 30px;        /* Tamanho da seta */
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  padding: 0;             /* Remove espaçamento extra */
+}
+
+/* Posicionamento fora da imagem */
+#galeria-aulas .slider .prev {
+  left: -40px; /* desloca para fora do container */
+}
+
+#galeria-aulas .slider .next {
+  right: -40px; /* desloca para fora do container */
+}
+
+/* Opcional: cursor muda ao passar */
+#galeria-aulas .slider button:hover {
+  color: #333; /* um cinza mais escuro */
+}
+}
+
+
+
+/* ----------------------------------------
+   Apostilas
+---------------------------------------- */
+
+
+#apostilas {
+  padding: 40px 20px;
+  background: #adaaaa; /* Mantém a cor do fundo */
+  box-sizing: border-box;
+  width: 100vw;
+
+}
+
+#apostilas > div {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#apostilas h2 {
+  margin-bottom: 100px;
+  color: #2f0101;
+  font-size: 40px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Container das 3capas */
+#apostilas .capas {
+  display: flex;
+  justify-content: center;
+  gap: 60px; /* Espaço entre as imagens */
+}
+
+/* Estilo das imagens */
+#apostilas .capas img {
+  width: 550px;   /* Largura fixa no desktop */
+  height: 550px;  /* Altura fixa */
+  object-fit: contain;
+  box-shadow: 0 0 60px 30px rgba(255, 255, 255, 0.6),  /* Luz branca espalhada */
+              0 4px 8px rgba(0, 0, 0, 0.1);            /* Sombra original */
+  transition: transform 0.3s ease;
+}
+
+#apostilas .capas img:hover {
+  transform: scale(1.05);
+}
+/* Responsividade para telas menores que 480px */
+@media (max-width: 480px) {
+  /* Ajuste do container principal */
+  #apostilas {
+    padding: 20px 0;
+  }
+
+  /* Título menor e com menos espaçamento */
+  #apostilas h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  /* Container das capas vira carrossel horizontal */
+  #apostilas .capas {
+    display: flex;
+    gap: 60px; /* faltava unidade */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    padding-left: 25px;
+    padding-right: 25px;
+
+  }
+
+  /* Imagens fixas no carrossel */
+#apostilas .capas img {
+  max-width: 350px;
+  height: 600px;
+  margin: 0 auto;
+  object-fit: contain;
+  scroll-snap-align: center;
+  
+  /* Remove box-shadow */
+  box-shadow: none;
+
+  /* Luz proporcional ao contorno real da imagem */
+  filter:
+    drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))
+    drop-shadow(0 0 15px rgba(255, 255, 255, 0.2))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+  transition: none;
+}
+
+  #apostilas .capas .item {
+    flex: 0 0 370px;
+    scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Hover desativado no mobile */
+  #apostilas .capas img:hover {
+    transform: none; /* não aumenta */
+  }
+
+  /* Remove barra de rolagem */
+  #apostilas .capas::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Mantém configs gerais que você já tem */
+  #apostilas {
+    padding: 30px 0;
+  }
+
+  #apostilas h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  /* Apenas altera o layout das capas */
+  #apostilas .capas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+    gap: 30px;
+    justify-items: center;
+    padding-left: 40px;
+    padding-right: 40px;
+    overflow: visible; /* remove rolagem horizontal do carrossel */
+    scroll-snap-type: none; /* desativa snap */
+  }
+
+  #apostilas .capas img {
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    scroll-snap-align: unset; /* remove alinhamento do snap */
+    box-shadow: none;
+    filter:
+      drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 15px rgba(255, 255, 255, 0.2))
+      drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+    transition: none;
+  }
+
+  /* Faz a última imagem ficar centralizada na segunda linha */
+  #apostilas .capas img:last-child {
+    grid-column: 1 / -1; /* ocupa duas colunas */
+    justify-self: center;
+  }
+
+  /* Mantém os itens com o tamanho original */
+  #apostilas .capas .item {
+    flex: unset; /* remove largura fixa do carrossel */
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Hover desativado como no mobile */
+  #apostilas .capas img:hover {
+    transform: none;
+  }
+
+  /* Remove barra de rolagem */
+  #apostilas .capas::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1600px) {
+  #apostilas {
+    padding: 40px 40px; /* mantém espaçamento */
+  }
+
+  #apostilas > div {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  #apostilas h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+  }
+
+  #apostilas .capas {
+    display: flex;
+    gap: 40px;          /* espaçamento entre as imagens */
+    justify-content: center;
+    flex-wrap: nowrap;  /* força ficar em uma linha só */
+    overflow: visible;  /* evita scroll */
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+#apostilas .capas img {
+  max-width: 350px;
+  height: 600px;
+  margin: 0 auto;
+  object-fit: contain;
+  scroll-snap-align: center;
+  
+  /* Remove box-shadow */
+  box-shadow: none;
+
+  /* Luz proporcional ao contorno real da imagem */
+  filter:
+    drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))
+    drop-shadow(0 0 15px rgba(255, 255, 255, 0.2))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+  }
+
+  #apostilas .capas img:hover {
+    transform: scale(1.05);
+  }
+}
+/* ----------------------------------------
+   SEÇÃO DE DEPOIMENTOS
+---------------------------------------- */
+#depoimentos {
+  position: relative;               /* Permite posicionar elementos dentro, como botão */
+  background: #2f0101;              /* Fundo bege claro */
+  width: 100vw;                     /* Ocupa toda a largura da tela */
+  margin-left: calc(-50vw + 50%);   /* Centraliza a seção na tela */
+  padding: 60px 20px;               /* Espaçamento interno */
+  box-sizing: border-box;           /* Inclui padding no tamanho */
+  overflow: hidden;                 /* Esconde conteúdo que sair da área visível */
+  min-height: 600px;                /* Altura mínima para a seção */
+}
+
+/* Botão centralizado dentro da seção (se usado) */
+#depoimentos > .button {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  background-color: #7a7a7a;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;      /* ocupa toda a largura da tela */
+  overflow: hidden;  /* impede que conteúdo passe da tela */
+}
+
+#depoimentos .carousel {
+  display: flex;
+  gap: 5px;         /* espaço entre cards */
+  width: max-content; /* largura ajusta ao total de cards */
+}
+.feedback-card {
+  flex: 0 0 600px;   
+  min-width: 600px;
+  height: 600px;     
+  margin: 0;
+  padding: 0;
+}
+
+.feedback-card img {
+  width: 100%;
+  height: 100%;
+object-fit: contain; 
+  display: block;
+  border-radius: 20px;
+}
+/* Ajuste para rolagem infinita suave */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50%)); /* metade da faixa, devido à duplicação dos cards */
+  }
+}
+
+
+/* Carrossel de imagens */
+.carousel img {
+  width: 600px; /* Largura fixa */
+  height: 600px; /* Altura fixa */
+  object-fit: contain; /* Corta imagem para preencher */
+  scroll-snap-align: start; /* Snap início */
+  border-radius: 20px; /* Bordas arredondadas */
+}
+
+.carousel-container::-webkit-scrollbar {
+  display: none; /* Oculta barra no Chrome/Safari */
+}
+@media (max-width: 480px) {
+
+  /* Ajusta container do carrossel */
+  .carousel-container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  /* Ajusta faixa de cards */
+  #depoimentos .carousel {
+    gap: 2px; /* pouco espaço entre cards */
+    animation-duration: 30s; /* velocidade da animação */
+  }
+
+  /* Ajusta cada card */
+  .feedback-card {
+    flex: 0 0 400px;  /* largura desejada */
+    min-width: 400px; /* mesmo valor que flex */
+    border-radius: 0px;
+  }
+
+  /* Imagem dentro do card */
+  .feedback-card img {
+    width: 400px;
+    height: 400px;
+    object-fit: contain; /* cobre todo o card */
+    border-radius: 0px;
+  }
+
+  /* Ajusta imagem geral do carrossel */
+  .carousel img {
+    width: 400px; /* largura menor */
+    height: 400px; /* altura proporcional */
+    border-radius: 0px;
+  }
+}
+@media (max-width: 768px) {
+
+  /* Ajusta container do carrossel */
+  .carousel-container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  /* Ajusta faixa de cards */
+  #depoimentos .carousel {
+    gap: 3px; /* pouco espaço entre cards */
+    animation-duration: 35s; /* velocidade da animação mais suave */
+  }
+
+  /* Ajusta cada card */
+  .feedback-card {
+    flex: 0 0 450px;  /* largura ligeiramente maior que mobile pequeno */
+    min-width: 450px; /* mesmo valor que flex */
+    border-radius: 0px;
+  }
+
+  /* Imagem dentro do card */
+  .feedback-card img {
+    width: 450px;
+    height: 450px;
+    object-fit: contain; /* mantém imagem inteira no card */
+    border-radius: 0px;
+  }
+
+  /* Ajusta imagem geral do carrossel */
+  .carousel img {
+    width: 450px; /* largura maior que mobile pequeno */
+    height: 450px; /* altura proporcional */
+    border-radius: 0px;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1600px) {
+
+  /* Centraliza e limita o container */
+  .carousel-container {
+    max-width: 100%;
+    margin: auto;
+    padding: 0 0px;
+  }
+
+  /* Faixa do carrossel */
+  #depoimentos .carousel {
+    gap: 20px;
+    animation-duration: 40s; /* Velocidade padrão */
+  }
+
+  /* Ajusta cada card */
+  .feedback-card {
+    flex: 0 0 500px;  /* largura desejada */
+    min-width: 500px; /* mesmo valor que flex */
+    border-radius: 0px;
+  }
+
+  /* Imagem dentro do card */
+  .feedback-card img {
+    width: 500px;
+    height: 500px;
+    object-fit: contain; /* cobre todo o card */
+    border-radius: 0px;
+  }
+
+  /* Ajusta imagem geral do carrossel */
+  .carousel img {
+    width: 500px; /* largura menor */
+    height: 500px; /* altura proporcional */
+    border-radius: 0px;
+  }
+}
+
+/* ----------------------------------------
+             FAQ decorado 
+---------------------------------------- */
+/* Container FAQ */
+#faq {
+  padding: 60px 0;             /* espaçamento vertical */
+  background: #adaaaa;         /* fundo cinza escuro */
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  box-sizing: border-box;
+  height: auto;                /* altura agora depende do conteúdo */
+  min-height: 300px;           /* opcional: garante altura mínima */
+}
+
+#faq > div {
+  max-width: 800px;            /* largura máxima do conteúdo */
+  margin: 0 auto;              /* centralizado */
+  padding: 0 20px;             /* padding lateral */
+}
+
+/* Título FAQ */
+#faq h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 24px;
+  color: #2f0101;
+}
+
+#faq details {
+  background: #fefae0;              /* fundo bege claro */
+  color: #2f0101;                      
+  padding: 12px 16px;               
+  margin-bottom: 8px;              
+  border-radius: 8px;               
+  border: 2px solid #2f0101;       
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;                 /* evita que o conteúdo “vaze” */
+}
+
+/* Quando aberto */
+#faq details[open] {
+  min-height: auto;  
+  background: #fefae0;             /* verde claro quando aberto */
+}
+
+/* Resumo da pergunta */
+#faq summary {
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 20px;
+  font-size: 15px;                  
+}
+
+/* Seta do summary */
+#faq summary::after {
+  content: "▼";
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 14px;                  
+  transition: transform 0.3s ease;
+}
+
+/* Rotaciona a seta quando aberto */
+#faq details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* Texto da resposta */
+#faq details p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2f0101;
+}
+/* Bloco de redes sociais dentro do FAQ */
+#faq .social-links {
+  margin-top: 30px;               /* como estava no HTML */
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 15px;                      /* espaço entre ícones */
+  flex-wrap: wrap;                 /* quebra de linha em telas pequenas */
+}
+
+#faq .social-links a {
+  display: inline-block;
+  color: white;                    /* mantido do HTML */
+  transition: transform 0.2s;
+}
+
+#faq .social-links a img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+#faq .social-links a:hover {
+  transform: scale(1.2);           /* efeito de zoom ao passar o mouse */
+}
+
+#faq .social-links h3 {
+  color: #2f0101;                  /* título como no HTML */
+  margin-bottom: 10px;             /* espaçamento do HTML */
+}/* === Mobile pequeno: até 480px === */
+@media (max-width: 480px) {
+  #faq .faq-questions h2 {
+    font-size: 18px;
+  }
+
+  #faq .social-links h3 {
+    font-size: 16px;
+  }
+
+  #faq .social-links .icons a img {
+    width: 30px;
+    height: 30px;
+  }
+
+  #faq {
+    padding: 15px 10px;
+  }
+}
+
+/* === Tablets: até 768px === */
+@media (max-width: 768px) and (min-width: 481px) {
+  #faq .faq-questions h2 {
+    font-size: 20px;
+  }
+
+  #faq .social-links h3 {
+    font-size: 18px;
+  }
+
+  #faq .social-links .icons a img {
+    width: 35px;
+    height: 35px;
+  }
+
+  #faq {
+    padding: 20px 15px;
+  }
+}
+
+/* === Desktop médio a grande: 1025px a 1600px === */
+@media (min-width: 1025px) and (max-width: 1600px) {
+  #faq .faq-questions h2 {
+    font-size: 28px;
+  }
+
+  #faq .social-links h3 {
+    font-size: 22px;
+  }
+
+  #faq .social-links .icons a img {
+    width: 45px;
+    height: 45px;
+  }
+
+  #faq {
+    padding: 40px 50px;
+  }
+}
+
+
+#copyright {
+  background: #f2f2f2;             /* cinza claro */
+  color: #4B0000;                  /* vinho */
+  text-align: center;
+  padding: 3px 0;
+  font-size: 16px;
+  line-height: 1;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  height: 20px;
+}
+/* === Mobile pequeno: até 480px === */
+@media (max-width: 480px) {
+  #copyright {
+    font-size: 10px;
+    padding: 0px 0;
+  }
+}
+
+/* === Tablets: até 768px === */
+@media (max-width: 768px) and (min-width: 481px) {
+  #copyright {
+    font-size: 14px;
+    padding: 6px 0;
+  }
+}
+
+/* === Desktop médio a grande: 1025px a 1600px === */
+@media (min-width: 1025px) and (max-width: 1600px) {
+  #copyright {
+    font-size: 16px;
+    padding: 8px 0;
+  }
+}
+
